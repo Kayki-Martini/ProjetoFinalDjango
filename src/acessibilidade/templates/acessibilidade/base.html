@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Acessibilidade e Apoio Acadêmico{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'acessibilidade/estilos.css' %}">
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="{% url 'acessibilidade:inicio' %}">Acessibilidade e Apoio Acadêmico</a>
+    <nav aria-label="Navegação principal">
+      <a href="{% url 'acessibilidade:listar_recursos' %}">Recursos</a>
+      <a href="{% url 'acessibilidade:listar_solicitacoes' %}">Solicitações</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    {% if messages %}
+      <ul class="mensagens" role="status">
+        {% for message in messages %}
+          <li class="mensagem">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    Apoio acadêmico e recursos de acessibilidade em um só lugar.
+  </footer>
+</body>
+</html>

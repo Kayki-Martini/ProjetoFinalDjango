@@ -1,0 +1,107 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1958 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+48 752 Td
+(Acessibilidade e Apoio Academico - Modelagem do sistema) Tj
+T*
+(========================================================================) Tj
+T*
+() Tj
+T*
+(1. Visão do sistema) Tj
+T*
+(-------------------) Tj
+T*
+(Navegador -> URLs e views -> formulários e serviços -> modelos Django -> SQLite. O) Tj
+T*
+(navegador apresenta recursos e solicitações. As views recebem as ações e coordenam a) Tj
+T*
+(resposta. Os formulários validam entradas. Os serviços aplicam a mudança controlada de) Tj
+T*
+(situação. Os modelos persistem os dados.) Tj
+T*
+() Tj
+T*
+(2. Modelo do domínio) Tj
+T*
+(--------------------) Tj
+T*
+(Recurso: nome obrigatório e único, categoria, descrição e disponibilidade.) Tj
+T*
+(Solicitacao: solicitante, contato, recurso associado, data desejada, descrição,) Tj
+T*
+(situação, criação e atualização. Relacionamento: um Recurso pode ter várias) Tj
+T*
+(Solicitacoes; uma Solicitacao pertence a um único Recurso.) Tj
+T*
+() Tj
+T*
+(3. Fluxo principal) Tj
+T*
+(------------------) Tj
+T*
+(1. O usuário abre Nova solicitação.) Tj
+T*
+(2. Escolhe um recurso disponível e informa os demais campos.) Tj
+T*
+(3. O formulário rejeita campos vazios ou recurso inexistente.) Tj
+T*
+(4. Uma solicitação válida nasce na situação Aberta.) Tj
+T*
+(5. O usuário consulta por solicitante, recurso ou situação.) Tj
+T*
+(6. A solicitação pode passar para Em atendimento e depois para Concluída.) Tj
+T*
+() Tj
+T*
+(4. Decisões técnicas) Tj
+T*
+(--------------------) Tj
+T*
+(Python foi adotado por ser obrigatório no projeto. Django organiza URLs, views,) Tj
+T*
+(formulários, modelos, templates e mensagens. O SQLite foi escolhido por permitir) Tj
+T*
+(persistência local sem servidor de banco. A lógica de transição fica em services.py,) Tj
+T*
+(separada das views. ModelForm reduz duplicação e garante validação coerente com os) Tj
+T*
+(modelos. A sequência de situações impede saltos e a reabertura de solicitações) Tj
+T*
+(concluídas.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000002257 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2354
+%%EOF

@@ -1,0 +1,19 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Cadastrar recurso | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <h1>Cadastrar recurso ou serviço</h1>
+  <div class="painel">
+    <form method="post">
+      {% csrf_token %}
+      {% include 'acessibilidade/partials/campos.html' %}
+      <div class="acoes">
+        <button type="submit">Salvar recurso</button>
+        <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_recursos' %}">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

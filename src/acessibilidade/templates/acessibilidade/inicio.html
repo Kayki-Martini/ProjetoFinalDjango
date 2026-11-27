@@ -1,0 +1,36 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Início | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <h1>Solicitações de acessibilidade e apoio acadêmico</h1>
+  <p>
+    Registre recursos disponíveis e acompanhe cada solicitação desde a abertura
+    até a conclusão.
+  </p>
+
+  <section class="cards" aria-label="Resumo">
+    <div class="card"><strong>{{ total_recursos }}</strong>recursos ativos</div>
+    <div class="card"><strong>{{ total_solicitacoes }}</strong>solicitações registradas</div>
+    <div class="card"><strong>{{ total_abertas }}</strong>solicitações abertas</div>
+  </section>
+
+  <section class="painel">
+    <h2>Comece por aqui</h2>
+    <div class="acoes">
+      <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
+        Nova solicitação
+      </a>
+      <a class="botao botao-secundario" href="{% url 'acessibilidade:cadastrar_recurso' %}">
+        Cadastrar recurso
+      </a>
+      <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
+        Consultar solicitações
+      </a>
+    </div>
+    <p class="ajuda">
+      Fluxo de atendimento: <strong>Aberta</strong> → <strong>Em atendimento</strong>
+      → <strong>Concluída</strong>.
+    </p>
+  </section>
+{% endblock %}

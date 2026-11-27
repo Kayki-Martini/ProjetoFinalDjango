@@ -1,0 +1,30 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Alterar situação | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <h1>Alterar situação da solicitação #{{ solicitacao.pk }}</h1>
+  <div class="painel">
+    <p>
+      <strong>Solicitante:</strong> {{ solicitacao.solicitante }}<br>
+      <strong>Recurso:</strong> {{ solicitacao.recurso.nome }}<br>
+      <strong>Situação atual:</strong> {{ solicitacao.get_situacao_display }}
+    </p>
+
+    {% if form.fields.situacao.choices %}
+      <form method="post">
+        {% csrf_token %}
+        {% include 'acessibilidade/partials/campos.html' %}
+        <div class="acoes">
+          <button type="submit">Confirmar alteração</button>
+          <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    {% else %}
+      <p class="mensagem">Esta solicitação já está concluída e não permite novas alterações.</p>
+      <a class="botao" href="{% url 'acessibilidade:listar_solicitacoes' %}">Voltar</a>
+    {% endif %}
+  </div>
+{% endblock %}

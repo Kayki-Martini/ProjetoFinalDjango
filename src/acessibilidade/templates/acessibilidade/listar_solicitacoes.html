@@ -1,0 +1,82 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Solicitações | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <h1>Solicitações</h1>
+  <div class="acoes">
+    <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
+      Nova solicitação
+    </a>
+  </div>
+
+  <section class="painel" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Consultar solicitações</h2>
+    <form method="get" class="filtros">
+      {% for campo in filtro_form %}
+        <div>
+          {{ campo.label_tag }}
+          {{ campo }}
+          {% for erro in campo.errors %}
+            <div class="erro" role="alert">{{ erro }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <div>
+        <button type="submit">Filtrar</button>
+        <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
+          Limpar
+        </a>
+      </div>
+    </form>
+  </section>
+
+  {% if solicitacoes %}
+    <div class="tabela-responsiva">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Recurso</th>
+            <th>Data desejada</th>
+            <th>Situação</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for solicitacao in solicitacoes %}
+            <tr>
+              <td>#{{ solicitacao.pk }}</td>
+              <td>
+                {{ solicitacao.solicitante }}<br>
+                <span class="ajuda">{{ solicitacao.contato }}</span>
+              </td>
+              <td>
+                {{ solicitacao.recurso.nome }}<br>
+                <span class="ajuda">{{ solicitacao.descricao }}</span>
+              </td>
+              <td>{{ solicitacao.data_desejada|date:"d/m/Y" }}</td>
+              <td>
+                <span class="status status-{{ solicitacao.situacao|lower }}">
+                  {{ solicitacao.get_situacao_display }}
+                </span>
+              </td>
+              <td>
+                {% if solicitacao.situacao != situacao_concluida %}
+                  <a href="{% url 'acessibilidade:atualizar_situacao' solicitacao.pk %}">
+                    Alterar situação
+                  </a>
+                {% else %}
+                  Finalizada
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vazio">Nenhuma solicitação encontrada para os critérios informados.</p>
+  {% endif %}
+{% endblock %}
