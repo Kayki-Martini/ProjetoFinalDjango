@@ -154,6 +154,114 @@ nav {
   color: var(--azul-950);
 }
 
+.perfil-nav {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.3rem;
+  color: #e8f4fa;
+  gap: 0.5rem;
+}
+
+.perfil-nav strong,
+.perfil-nav small {
+  display: block;
+  line-height: 1.25;
+}
+
+.perfil-nav strong {
+  max-width: 110px;
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.perfil-nav small {
+  color: #acc5d5;
+  font-size: 0.68rem;
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-weight: 800;
+}
+
+.form-sair {
+  display: inline-flex;
+}
+
+.botao-sair[type="submit"] {
+  min-height: auto;
+  padding: 0.62rem 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dcecf5;
+  box-shadow: none;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+  align-items: center;
+  min-height: 680px;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.auth-apresentacao h1 {
+  max-width: 690px;
+  font-size: clamp(2.3rem, 5vw, 4.6rem);
+}
+
+.auth-apresentacao > p {
+  max-width: 600px;
+  color: var(--cinza-700);
+  font-size: 1.1rem;
+}
+
+.auth-apresentacao .etiqueta {
+  border-color: #b9dbe9;
+  background: var(--azul-100);
+  color: var(--azul-800);
+}
+
+.auth-card {
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  box-shadow: var(--sombra-md);
+}
+
+.auth-card h2 {
+  margin-bottom: 0.25rem;
+}
+
+.auth-card > .ajuda {
+  margin-bottom: 1.2rem;
+}
+
+.botao-largura {
+  width: 100%;
+}
+
+.auth-rodape {
+  margin: 1.1rem 0 0;
+  color: var(--cinza-500);
+  text-align: center;
+}
+
+.auth-aviso {
+  max-width: 500px;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--azul-50);
+}
+
 .menu-mobile {
   display: none;
   width: 44px;
@@ -1050,6 +1158,25 @@ footer {
     margin: 0.2rem 0 0;
   }
 
+  .perfil-nav {
+    margin: 0.35rem 0.45rem;
+    padding: 0.45rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .perfil-nav strong {
+    max-width: 220px;
+  }
+
+  .form-sair {
+    display: block;
+  }
+
+  .botao-sair[type="submit"] {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   main {
     width: min(100% - 1.25rem, 1180px);
     padding-top: 1.25rem;
@@ -1066,6 +1193,15 @@ footer {
 
   .cards {
     grid-template-columns: 1fr;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auth-apresentacao h1 {
+    font-size: 2.2rem;
   }
 
   .card {

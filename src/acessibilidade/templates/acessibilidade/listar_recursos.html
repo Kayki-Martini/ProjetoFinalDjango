@@ -8,9 +8,11 @@
       <h1>Recursos e serviços</h1>
       <p>Conheça as opções de tecnologia, materiais e apoio acadêmico cadastrados.</p>
     </div>
-    <a class="botao" href="{% url 'acessibilidade:cadastrar_recurso' %}">
-      + Cadastrar recurso
-    </a>
+    {% if user.is_staff %}
+      <a class="botao" href="{% url 'acessibilidade:cadastrar_recurso' %}">
+        + Cadastrar recurso
+      </a>
+    {% endif %}
   </div>
 
   {% if recursos %}

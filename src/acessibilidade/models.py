@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -39,6 +40,14 @@ class Solicitacao(models.Model):
         Situacao.CONCLUIDA: (),
     }
 
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='solicitacoes',
+        verbose_name='usuário',
+        null=True,
+        blank=True,
+    )
     solicitante = models.CharField('solicitante', max_length=120)
     contato = models.CharField('contato', max_length=120)
     recurso = models.ForeignKey(

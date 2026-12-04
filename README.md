@@ -14,6 +14,25 @@ acadêmico** do Projeto Final — G2 e implementa:
 4. acompanhamento nas situações aberta, em atendimento e concluída;
 5. validação de campos obrigatórios, recursos inexistentes e transições inválidas;
 6. mensagens visíveis de sucesso e erro.
+7. login individual e separação entre solicitantes e equipe de apoio.
+
+## Perfis e permissões
+
+- **Solicitante:** cria a própria conta na página inicial, cadastra solicitações
+  e visualiza apenas as solicitações vinculadas ao seu login.
+- **Equipe de apoio:** visualiza todas as solicitações, altera a situação e
+  cadastra novos recursos.
+
+Para criar o primeiro usuário da equipe:
+
+```powershell
+cd src
+py manage.py createsuperuser
+```
+
+O usuário administrador também pode acessar <http://127.0.0.1:8000/admin/>
+para criar outros usuários e marcar a opção **Membro da equipe** para contas da
+equipe de apoio.
 
 ## Tecnologia
 

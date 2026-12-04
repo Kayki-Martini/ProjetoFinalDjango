@@ -26,12 +26,30 @@
       <nav aria-label="Navegação principal" data-menu>
         <a class="nav-link{% if request.resolver_match.url_name == 'inicio' %} ativo{% endif %}"
            href="{% url 'acessibilidade:inicio' %}">Início</a>
-        <a class="nav-link{% if 'recurso' in request.resolver_match.url_name %} ativo{% endif %}"
-           href="{% url 'acessibilidade:listar_recursos' %}">Recursos</a>
-        <a class="nav-link{% if 'solicit' in request.resolver_match.url_name %} ativo{% endif %}"
-           href="{% url 'acessibilidade:listar_solicitacoes' %}">Solicitações</a>
-        <a class="nav-link nav-link-destaque"
-           href="{% url 'acessibilidade:cadastrar_solicitacao' %}">+ Nova solicitação</a>
+        {% if user.is_authenticated %}
+          <a class="nav-link{% if 'recurso' in request.resolver_match.url_name %} ativo{% endif %}"
+             href="{% url 'acessibilidade:listar_recursos' %}">Recursos</a>
+          <a class="nav-link{% if 'solicit' in request.resolver_match.url_name %} ativo{% endif %}"
+             href="{% url 'acessibilidade:listar_solicitacoes' %}">Solicitações</a>
+          <span class="perfil-nav">
+            <span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+            <span>
+              <strong>{{ user.first_name|default:user.username }}</strong>
+              <small>{% if user.is_staff %}Equipe de apoio{% else %}Solicitante{% endif %}</small>
+            </span>
+          </span>
+          <form class="form-sair" method="post" action="{% url 'acessibilidade:sair' %}">
+            {% csrf_token %}
+            <button class="nav-link botao-sair" type="submit">Sair</button>
+          </form>
+          <a class="nav-link nav-link-destaque"
+             href="{% url 'acessibilidade:cadastrar_solicitacao' %}">+ Nova solicitação</a>
+        {% else %}
+          <a class="nav-link{% if request.resolver_match.url_name == 'entrar' %} ativo{% endif %}"
+             href="{% url 'acessibilidade:entrar' %}">Entrar</a>
+          <a class="nav-link nav-link-destaque"
+             href="{% url 'acessibilidade:cadastrar_usuario' %}">Criar conta</a>
+        {% endif %}
       </nav>
     </div>
   </header>

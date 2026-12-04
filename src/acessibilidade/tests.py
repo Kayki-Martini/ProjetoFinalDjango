@@ -1,5 +1,6 @@
 from datetime import date
 
+from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
@@ -8,6 +9,14 @@ from .services import alterar_situacao
 
 
 class RecursoTestes(TestCase):
+    def setUp(self):
+        self.equipe = User.objects.create_user(
+            username='equipe',
+            password='senha-segura-123',
+            is_staff=True,
+        )
+        self.client.force_login(self.equipe)
+
     def test_nao_aceita_nome_vazio(self):
         total_inicial = Recurso.objects.count()
         resposta = self.client.post(
@@ -27,6 +36,14 @@ class RecursoTestes(TestCase):
 
 class SolicitacaoTestes(TestCase):
     def setUp(self):
+        self.usuario = User.objects.create_user(
+            username='mariana',
+            password='senha-segura-123',
+            first_name='Mariana',
+            last_name='Silva',
+            email='mariana@campus.edu',
+        )
+        self.client.force_login(self.usuario)
         self.recurso = Recurso.objects.create(
             nome='Leitor de tela de teste',
             categoria=Recurso.Categoria.TECNOLOGIA,
@@ -47,6 +64,7 @@ class SolicitacaoTestes(TestCase):
     def criar_solicitacao(self, **alteracoes):
         dados = self.dados_solicitacao(**alteracoes)
         dados['recurso'] = self.recurso
+        dados['usuario'] = self.usuario
         return Solicitacao.objects.create(**dados)
 
     def test_cadastra_solicitacao_com_situacao_aberta(self):
@@ -58,6 +76,8 @@ class SolicitacaoTestes(TestCase):
 
         solicitacao = Solicitacao.objects.get()
         self.assertEqual(solicitacao.situacao, Solicitacao.Situacao.ABERTA)
+        self.assertEqual(solicitacao.usuario, self.usuario)
+        self.assertEqual(solicitacao.solicitante, 'Mariana Silva')
         self.assertContains(resposta, 'cadastrada com situação')
 
     def test_rejeita_recurso_inexistente(self):
@@ -73,7 +93,7 @@ class SolicitacaoTestes(TestCase):
     def test_rejeita_campos_com_apenas_espacos(self):
         resposta = self.client.post(
             reverse('acessibilidade:cadastrar_solicitacao'),
-            self.dados_solicitacao(solicitante='   '),
+            self.dados_solicitacao(descricao='   '),
         )
 
         self.assertEqual(resposta.status_code, 200)
@@ -81,6 +101,12 @@ class SolicitacaoTestes(TestCase):
         self.assertEqual(Solicitacao.objects.count(), 0)
 
     def test_consulta_por_solicitante_recurso_e_situacao(self):
+        equipe = User.objects.create_user(
+            username='equipe-consulta',
+            password='senha-segura-123',
+            is_staff=True,
+        )
+        self.client.force_login(equipe)
         solicitacao = self.criar_solicitacao()
         Recurso.objects.create(
             nome='Material em Braille',
@@ -123,3 +149,111 @@ class SolicitacaoTestes(TestCase):
 
         solicitacao.refresh_from_db()
         self.assertEqual(solicitacao.situacao, Solicitacao.Situacao.ABERTA)
+
+
+class AutenticacaoTestes(TestCase):
+    def setUp(self):
+        self.solicitante = User.objects.create_user(
+            username='aluna',
+            password='senha-segura-123',
+            email='aluna@campus.edu',
+        )
+        self.outro_usuario = User.objects.create_user(
+            username='outro',
+            password='senha-segura-123',
+        )
+        self.equipe = User.objects.create_user(
+            username='apoio',
+            password='senha-segura-123',
+            is_staff=True,
+        )
+        self.recurso = Recurso.objects.create(
+            nome='Apoio de teste',
+            categoria=Recurso.Categoria.APOIO,
+        )
+        self.propria = Solicitacao.objects.create(
+            usuario=self.solicitante,
+            solicitante='Aluna',
+            contato='aluna@campus.edu',
+            recurso=self.recurso,
+            data_desejada=date(2026, 12, 12),
+            descricao='Minha solicitação.',
+        )
+        self.outra = Solicitacao.objects.create(
+            usuario=self.outro_usuario,
+            solicitante='Outro',
+            contato='outro@campus.edu',
+            recurso=self.recurso,
+            data_desejada=date(2026, 12, 13),
+            descricao='Solicitação privada.',
+        )
+
+    def test_usuario_anonimo_e_redirecionado_para_login(self):
+        resposta = self.client.get(
+            reverse('acessibilidade:listar_solicitacoes')
+        )
+
+        self.assertRedirects(
+            resposta,
+            f"{reverse('acessibilidade:entrar')}?next="
+            f"{reverse('acessibilidade:listar_solicitacoes')}",
+        )
+
+    def test_solicitante_visualiza_apenas_as_proprias_solicitacoes(self):
+        self.client.force_login(self.solicitante)
+
+        resposta = self.client.get(
+            reverse('acessibilidade:listar_solicitacoes')
+        )
+
+        self.assertContains(resposta, 'Minha solicitação.')
+        self.assertNotContains(resposta, 'Solicitação privada.')
+
+    def test_solicitante_nao_altera_situacao_nem_cadastra_recurso(self):
+        self.client.force_login(self.solicitante)
+
+        recurso = self.client.post(
+            reverse('acessibilidade:cadastrar_recurso'),
+            {
+                'nome': 'Recurso não autorizado',
+                'categoria': Recurso.Categoria.APOIO,
+            },
+        )
+        situacao = self.client.post(
+            reverse(
+                'acessibilidade:atualizar_situacao',
+                args=[self.propria.pk],
+            ),
+            {'situacao': Solicitacao.Situacao.EM_ATENDIMENTO},
+        )
+
+        self.assertEqual(recurso.status_code, 403)
+        self.assertEqual(situacao.status_code, 403)
+
+    def test_equipe_visualiza_todas_as_solicitacoes(self):
+        self.client.force_login(self.equipe)
+
+        resposta = self.client.get(
+            reverse('acessibilidade:listar_solicitacoes')
+        )
+
+        self.assertContains(resposta, 'Minha solicitação.')
+        self.assertContains(resposta, 'Solicitação privada.')
+
+    def test_cadastro_cria_usuario_solicitante(self):
+        resposta = self.client.post(
+            reverse('acessibilidade:cadastrar_usuario'),
+            {
+                'nome_completo': 'Carlos Almeida',
+                'email': 'carlos@campus.edu',
+                'username': 'carlos',
+                'password1': 'Senha-forte-2026',
+                'password2': 'Senha-forte-2026',
+            },
+            follow=True,
+        )
+
+        usuario = User.objects.get(username='carlos')
+        self.assertFalse(usuario.is_staff)
+        self.assertEqual(usuario.get_full_name(), 'Carlos Almeida')
+        self.assertContains(resposta, 'Conta criada com sucesso')

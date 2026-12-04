@@ -1,0 +1,29 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Criar conta | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <section class="auth-layout">
+    <div class="auth-apresentacao">
+      <span class="etiqueta">Cadastro de solicitante</span>
+      <h1>Seu acesso ao apoio começa aqui.</h1>
+      <p>Crie uma conta para registrar e acompanhar suas solicitações com segurança.</p>
+      <div class="painel auth-aviso">
+        <strong>Equipe de apoio</strong>
+        <p>Contas da equipe recebem permissões diferentes e são criadas separadamente pela administração.</p>
+      </div>
+    </div>
+    <div class="painel auth-card">
+      <h2>Criar minha conta</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% include 'acessibilidade/partials/campos.html' %}
+        <button class="botao-largura" type="submit">Criar conta</button>
+      </form>
+      <p class="auth-rodape">
+        Já possui cadastro?
+        <a href="{% url 'acessibilidade:entrar' %}">Entrar</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

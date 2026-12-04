@@ -74,12 +74,14 @@
                   </span>
                 </td>
                 <td data-label="Ação">
-                  {% if solicitacao.situacao != situacao_concluida %}
+                  {% if user.is_staff and solicitacao.situacao != situacao_concluida %}
                     <a class="link-acao" href="{% url 'acessibilidade:atualizar_situacao' solicitacao.pk %}">
                       Alterar situação →
                     </a>
-                  {% else %}
+                  {% elif user.is_staff %}
                     <span class="ajuda">Atendimento finalizado</span>
+                  {% else %}
+                    <span class="ajuda">Acompanhe o andamento</span>
                   {% endif %}
                 </td>
               </tr>

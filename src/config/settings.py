@@ -32,6 +32,7 @@ ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver']
 
 INSTALLED_APPS = [
     'acessibilidade',
+    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -105,6 +106,9 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'pt-br'
 
 TIME_ZONE = 'America/Sao_Paulo'
+LOGIN_URL = 'acessibilidade:entrar'
+LOGIN_REDIRECT_URL = 'acessibilidade:inicio'
+LOGOUT_REDIRECT_URL = 'acessibilidade:entrar'
 
 USE_I18N = True
 

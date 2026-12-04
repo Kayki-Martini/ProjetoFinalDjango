@@ -1,0 +1,32 @@
+{% extends 'acessibilidade/base.html' %}
+
+{% block title %}Entrar | Acessibilidade e Apoio Acadêmico{% endblock %}
+
+{% block content %}
+  <section class="auth-layout">
+    <div class="auth-apresentacao">
+      <span class="etiqueta">Acesso individual</span>
+      <h1>Entre para acompanhar seu atendimento.</h1>
+      <p>Cada pessoa acessa somente as solicitações vinculadas à própria conta.</p>
+      <ul class="dica-lista">
+        <li><span class="check">✓</span><span>Privacidade por usuário.</span></li>
+        <li><span class="check">✓</span><span>Acompanhamento das suas solicitações.</span></li>
+        <li><span class="check">✓</span><span>Atendimento organizado pela equipe.</span></li>
+      </ul>
+    </div>
+    <div class="painel auth-card">
+      <h2>Entrar na sua conta</h2>
+      <p class="ajuda">Use o nome de usuário e a senha cadastrados.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include 'acessibilidade/partials/campos.html' %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="botao-largura" type="submit">Entrar</button>
+      </form>
+      <p class="auth-rodape">
+        Ainda não tem uma conta?
+        <a href="{% url 'acessibilidade:cadastrar_usuario' %}">Criar cadastro</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

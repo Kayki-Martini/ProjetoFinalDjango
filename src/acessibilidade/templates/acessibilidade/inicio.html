@@ -12,12 +12,21 @@
         contato até a conclusão do atendimento.
       </p>
       <div class="acoes">
-        <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
-          + Fazer uma solicitação
-        </a>
-        <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
-          Acompanhar solicitações
-        </a>
+        {% if user.is_authenticated %}
+          <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
+            + Fazer uma solicitação
+          </a>
+          <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
+            {% if user.is_staff %}Gerenciar solicitações{% else %}Minhas solicitações{% endif %}
+          </a>
+        {% else %}
+          <a class="botao" href="{% url 'acessibilidade:cadastrar_usuario' %}">
+            Criar minha conta
+          </a>
+          <a class="botao botao-secundario" href="{% url 'acessibilidade:entrar' %}">
+            Já tenho uma conta
+          </a>
+        {% endif %}
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -36,11 +45,11 @@
     </article>
     <article class="card">
       <div class="card-icone" aria-hidden="true">▤</div>
-      <div><strong data-contador="{{ total_solicitacoes }}">{{ total_solicitacoes }}</strong><span>solicitações registradas</span></div>
+      <div><strong data-contador="{{ total_solicitacoes }}">{{ total_solicitacoes }}</strong><span>{% if user.is_staff %}solicitações recebidas{% elif user.is_authenticated %}minhas solicitações{% else %}solicitações protegidas{% endif %}</span></div>
     </article>
     <article class="card card-amarelo">
       <div class="card-icone" aria-hidden="true">◷</div>
-      <div><strong data-contador="{{ total_abertas }}">{{ total_abertas }}</strong><span>aguardando atendimento</span></div>
+      <div><strong data-contador="{{ total_abertas }}">{{ total_abertas }}</strong><span>{% if user.is_authenticated %}aguardando atendimento{% else %}atendimentos em privacidade{% endif %}</span></div>
     </article>
   </section>
 
