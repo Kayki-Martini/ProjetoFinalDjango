@@ -10,31 +10,25 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<< /Length 1548 >>
+<< /Length 2040 >>
 stream
 BT
 /F1 11 Tf
 14 TL
 48 752 Td
-(Acessibilidade e Apoio Academico - Contribuicoes) Tj
+(Acessibilidade e Apoio Acadêmico - Contribuições) Tj
 T*
 (========================================================================) Tj
 T*
 () Tj
 T*
-(Identificação da equipe - preencher antes da entrega) Tj
+(Identificação da equipe) Tj
 T*
-(----------------------------------------------------) Tj
+(-----------------------) Tj
 T*
 (Grupo: 10) Tj
 T*
-(Integrante 1: [NOME COMPLETO]) Tj
-T*
-(Integrante 2: [NOME COMPLETO]) Tj
-T*
-(Integrante 3: [NOME COMPLETO]) Tj
-T*
-(Integrante 4: [NOME COMPLETO, se houver]) Tj
+(Integrante: Kayki Martini da Silva \(trabalho individual\)) Tj
 T*
 () Tj
 T*
@@ -42,31 +36,45 @@ T*
 T*
 (-------------------------------------) Tj
 T*
-(Levantamento do recorte e requisitos: [integrante]) Tj
+(Levantamento do recorte e requisitos: Kayki Martini da Silva) Tj
 T*
-(Modelagem da visão, domínio e fluxo: [integrante]) Tj
+(Modelagem da visão, domínio e fluxo: Kayki Martini da Silva) Tj
 T*
-(Implementação de modelos e formulários: [integrante]) Tj
+(Implementação de modelos e formulários: Kayki Martini da Silva) Tj
 T*
-(Implementação das páginas e mensagens: [integrante]) Tj
+(Implementação das páginas e mensagens: Kayki Martini da Silva) Tj
 T*
-(Regras de situação e validações: [integrante]) Tj
+(Regras de situação e validações: Kayki Martini da Silva) Tj
 T*
-(Testes, revisão e documentação: [integrante]) Tj
+(Autenticação e separação de perfis: Kayki Martini da Silva) Tj
+T*
+(Interface, estilos e acessibilidade: Kayki Martini da Silva) Tj
+T*
+(Testes, revisão e documentação: Kayki Martini da Silva) Tj
 T*
 () Tj
 T*
-(Contribuição de cada integrante) Tj
+(Contribuição do integrante) Tj
 T*
-(-------------------------------) Tj
+(--------------------------) Tj
 T*
-([NOME 1]: descreva decisões e arquivos produzidos.) Tj
+(Kayki Martini da Silva \(100%\): definiu o recorte de solicitação de recursos de) Tj
 T*
-([NOME 2]: descreva decisões e arquivos produzidos.) Tj
+(acessibilidade e apoio acadêmico, levantou os requisitos e elaborou a modelagem) Tj
 T*
-([NOME 3]: descreva decisões e arquivos produzidos.) Tj
+(\(modelagem.pdf\). Criou o projeto Django \(config/\) e o app acessibilidade com os) Tj
 T*
-([NOME 4]: descreva decisões e arquivos produzidos, se houver.) Tj
+(modelos Recurso e Solicitação, as migrações e os dados de exemplo; os formulários de) Tj
+T*
+(recurso, solicitação, filtro, situação e cadastro de usuário \(forms.py\); as views,) Tj
+T*
+(rotas e regras de transição de situação \(views.py, urls.py, services.py\); o login) Tj
+T*
+(individual com perfis de solicitante e equipe de apoio; os templates, estilos e) Tj
+T*
+(scripts da interface \(templates/, estilos.css, interface.js\); os 13 testes) Tj
+T*
+(automatizados \(tests.py\), o pipeline de CI e o README.) Tj
 T*
 () Tj
 T*
@@ -74,13 +82,9 @@ T*
 T*
 (----------) Tj
 T*
-(Todos os integrantes devem revisar e confirmar este quadro antes do envio. A versão) Tj
+(Declaro que o trabalho foi desenvolvido integralmente por Kayki Martini da Silva,) Tj
 T*
-(entregue precisa identificar o trabalho de todos com suas contribuições reais; não) Tj
-T*
-(manter os marcadores entre colchetes.) Tj
-T*
-() Tj
+(responsável por todas as atividades descritas neste documento.) Tj
 T*
 ET
 endstream
@@ -95,9 +99,9 @@ xref
 0000000064 00000 n 
 0000000121 00000 n 
 0000000247 00000 n 
-0000001847 00000 n 
+0000002339 00000 n 
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1944
+2436
 %%EOF

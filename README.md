@@ -124,5 +124,6 @@ docs/
 - Não é possível reabrir uma solicitação concluída.
 - O sistema foi pensado para execução local.
 
-Grupo oficial: **10**. Antes da entrega final, preencher os nomes e as
-contribuições reais dos integrantes em `docs\contribuicoes.pdf`.
+Grupo oficial: **10**. Trabalho desenvolvido individualmente por
+**Kayki Martini da Silva**, responsável por todas as atividades descritas em
+`docs\contribuicoes.pdf`.

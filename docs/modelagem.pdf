@@ -16,7 +16,7 @@ BT
 /F1 11 Tf
 14 TL
 48 752 Td
-(Acessibilidade e Apoio Academico - Modelagem do sistema) Tj
+(Acessibilidade e Apoio Acadêmico - Modelagem do sistema) Tj
 T*
 (========================================================================) Tj
 T*
@@ -44,11 +44,11 @@ T*
 T*
 (Recurso: nome obrigatório e único, categoria, descrição e disponibilidade.) Tj
 T*
-(Solicitacao: solicitante, contato, recurso associado, data desejada, descrição,) Tj
+(Solicitação: solicitante, contato, recurso associado, data desejada, descrição,) Tj
 T*
 (situação, criação e atualização. Relacionamento: um Recurso pode ter várias) Tj
 T*
-(Solicitacoes; uma Solicitacao pertence a um único Recurso e a um usuário. O usuário) Tj
+(Solicitações; uma Solicitação pertence a um único Recurso e a um usuário. O usuário) Tj
 T*
 (guarda nome, login, e-mail e se pertence à equipe.) Tj
 T*
