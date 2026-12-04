@@ -18,7 +18,7 @@
       <h2 id="titulo-filtros">Pesquisar solicitações</h2>
       <span class="busca-contador">{{ solicitacoes|length }} resultado{{ solicitacoes|length|pluralize }}</span>
     </div>
-    <form method="get" class="filtros">
+    <form method="get" class="filtros" data-filtro-automatico>
       {% for campo in filtro_form %}
         <div>
           {{ campo.label_tag }}

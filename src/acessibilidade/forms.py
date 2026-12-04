@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.db import models
 
 from .models import Recurso, Solicitacao
 
@@ -93,12 +94,33 @@ class SituacaoSolicitacaoForm(forms.Form):
 
 
 class CadastroUsuarioForm(UserCreationForm):
+    class Perfil(models.TextChoices):
+        SOLICITANTE = 'SOLICITANTE', 'Solicitante'
+        EQUIPE = 'EQUIPE', 'Equipe de apoio'
+
     nome_completo = forms.CharField(label='Nome completo', max_length=150)
     email = forms.EmailField(label='E-mail')
+    perfil = forms.ChoiceField(
+        label='Perfil de acesso',
+        choices=Perfil.choices,
+        initial=Perfil.SOLICITANTE,
+        required=False,
+        help_text=(
+            'A equipe de apoio pode visualizar todas as solicitações, cadastrar '
+            'recursos e atualizar situações.'
+        ),
+    )
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ('nome_completo', 'email', 'username', 'password1', 'password2')
+        fields = (
+            'nome_completo',
+            'email',
+            'perfil',
+            'username',
+            'password1',
+            'password2',
+        )
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()
@@ -112,7 +134,7 @@ class CadastroUsuarioForm(UserCreationForm):
         partes_nome = self.cleaned_data['nome_completo'].strip().split(maxsplit=1)
         usuario.first_name = partes_nome[0]
         usuario.last_name = partes_nome[1] if len(partes_nome) > 1 else ''
-        usuario.is_staff = False
+        usuario.is_staff = self.cleaned_data.get('perfil') == self.Perfil.EQUIPE
         if commit:
             usuario.save()
         return usuario

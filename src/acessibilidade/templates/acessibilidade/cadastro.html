@@ -5,16 +5,16 @@
 {% block content %}
   <section class="auth-layout">
     <div class="auth-apresentacao">
-      <span class="etiqueta">Cadastro de solicitante</span>
-      <h1>Seu acesso ao apoio começa aqui.</h1>
-      <p>Crie uma conta para registrar e acompanhar suas solicitações com segurança.</p>
+      <span class="etiqueta">Cadastro por perfil</span>
+      <h1>Escolha como você vai usar o sistema.</h1>
+      <p>Crie uma conta de solicitante ou de membro da equipe de apoio acadêmico.</p>
       <div class="painel auth-aviso">
-        <strong>Equipe de apoio</strong>
-        <p>Contas da equipe recebem permissões diferentes e são criadas separadamente pela administração.</p>
+        <strong>Perfis separados</strong>
+        <p>Solicitantes acompanham apenas os próprios registros. A equipe acessa todas as solicitações, cadastra recursos e atualiza situações.</p>
       </div>
     </div>
     <div class="painel auth-card">
-      <h2>Criar minha conta</h2>
+      <h2>Criar uma conta</h2>
       <form method="post">
         {% csrf_token %}
         {% include 'acessibilidade/partials/campos.html' %}

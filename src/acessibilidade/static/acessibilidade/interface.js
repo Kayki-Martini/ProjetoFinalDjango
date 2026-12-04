@@ -27,13 +27,29 @@ document.querySelectorAll(".mensagem").forEach((mensagem) => {
   }, 6500);
 });
 
+document.querySelectorAll("[data-filtro-automatico]").forEach((formulario) => {
+  let temporizador;
+  const aplicarFiltro = () => {
+    window.clearTimeout(temporizador);
+    temporizador = window.setTimeout(() => formulario.requestSubmit(), 250);
+  };
+
+  formulario.querySelectorAll("select").forEach((campo) => {
+    campo.addEventListener("change", aplicarFiltro);
+  });
+
+  formulario.querySelectorAll('input:not([type="hidden"])').forEach((campo) => {
+    campo.addEventListener("input", aplicarFiltro);
+  });
+});
+
 document.querySelectorAll("form").forEach((formulario) => {
   formulario.addEventListener("submit", () => {
     const botao = formulario.querySelector('button[type="submit"]');
     if (botao && formulario.checkValidity()) {
       botao.classList.add("carregando");
       botao.setAttribute("aria-busy", "true");
-      botao.lastChild.textContent = " Processando";
+      botao.textContent = "Processando...";
     }
   });
 });

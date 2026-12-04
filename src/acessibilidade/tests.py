@@ -246,6 +246,7 @@ class AutenticacaoTestes(TestCase):
             {
                 'nome_completo': 'Carlos Almeida',
                 'email': 'carlos@campus.edu',
+                'perfil': 'SOLICITANTE',
                 'username': 'carlos',
                 'password1': 'Senha-forte-2026',
                 'password2': 'Senha-forte-2026',
@@ -257,3 +258,22 @@ class AutenticacaoTestes(TestCase):
         self.assertFalse(usuario.is_staff)
         self.assertEqual(usuario.get_full_name(), 'Carlos Almeida')
         self.assertContains(resposta, 'Conta criada com sucesso')
+
+    def test_cadastro_da_equipe_concede_acesso_gerencial(self):
+        resposta = self.client.post(
+            reverse('acessibilidade:cadastrar_usuario'),
+            {
+                'nome_completo': 'Equipe Campus',
+                'email': 'equipe@campus.edu',
+                'username': 'equipe-campus',
+                'perfil': 'EQUIPE',
+                'password1': 'Senha-forte-2026',
+                'password2': 'Senha-forte-2026',
+            },
+            follow=True,
+        )
+
+        usuario = User.objects.get(username='equipe-campus')
+        self.assertTrue(usuario.is_staff)
+        self.assertContains(resposta, 'Conta criada com sucesso')
+        self.assertTrue(usuario.is_staff)
