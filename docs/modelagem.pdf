@@ -10,7 +10,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<< /Length 1958 >>
+<< /Length 2339 >>
 stream
 BT
 /F1 11 Tf
@@ -32,7 +32,9 @@ T*
 T*
 (resposta. Os formulários validam entradas. Os serviços aplicam a mudança controlada de) Tj
 T*
-(situação. Os modelos persistem os dados.) Tj
+(situação. Os modelos persistem os dados. O sistema de autenticação do Django) Tj
+T*
+(identifica cada usuário e separa os perfis de solicitante e equipe de apoio.) Tj
 T*
 () Tj
 T*
@@ -46,7 +48,9 @@ T*
 T*
 (situação, criação e atualização. Relacionamento: um Recurso pode ter várias) Tj
 T*
-(Solicitacoes; uma Solicitacao pertence a um único Recurso.) Tj
+(Solicitacoes; uma Solicitacao pertence a um único Recurso e a um usuário. O usuário) Tj
+T*
+(guarda nome, login, e-mail e se pertence à equipe.) Tj
 T*
 () Tj
 T*
@@ -54,17 +58,19 @@ T*
 T*
 (------------------) Tj
 T*
-(1. O usuário abre Nova solicitação.) Tj
+(1. A pessoa cria uma conta e escolhe o perfil de solicitante ou equipe.) Tj
 T*
-(2. Escolhe um recurso disponível e informa os demais campos.) Tj
+(2. O solicitante abre Nova solicitação e informa a necessidade.) Tj
 T*
 (3. O formulário rejeita campos vazios ou recurso inexistente.) Tj
 T*
-(4. Uma solicitação válida nasce na situação Aberta.) Tj
+(4. Uma solicitação válida nasce na situação Aberta vinculada ao login.) Tj
 T*
-(5. O usuário consulta por solicitante, recurso ou situação.) Tj
+(5. O solicitante vê os próprios registros; a equipe vê todos e filtra por solicitante,) Tj
 T*
-(6. A solicitação pode passar para Em atendimento e depois para Concluída.) Tj
+(recurso ou situação.) Tj
+T*
+(6. A equipe altera para Em atendimento e depois para Concluída.) Tj
 T*
 () Tj
 T*
@@ -82,7 +88,7 @@ T*
 T*
 (modelos. A sequência de situações impede saltos e a reabertura de solicitações) Tj
 T*
-(concluídas.) Tj
+(concluídas. As views exigem login e aplicam filtros por usuário e perfil de acesso.) Tj
 T*
 () Tj
 T*
@@ -99,9 +105,9 @@ xref
 0000000064 00000 n 
 0000000121 00000 n 
 0000000247 00000 n 
-0000002257 00000 n 
+0000002638 00000 n 
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-2354
+2735
 %%EOF

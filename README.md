@@ -85,12 +85,15 @@ cadastrar uma solicitação.
 
 ## Demonstração sugerida
 
-1. Cadastre um novo recurso;
-2. crie uma solicitação vinculada ao recurso;
-3. consulte por solicitante, recurso e situação;
-4. altere de **Aberta** para **Em atendimento** e depois para **Concluída**;
-5. tente enviar uma solicitação sem solicitante ou com recurso inválido para
-   demonstrar o tratamento de erro.
+1. Crie uma conta de **Equipe de apoio** e faça login;
+2. cadastre um novo recurso;
+3. saia e crie uma conta de **Solicitante**;
+4. crie uma solicitação vinculada ao recurso;
+5. confirme que o solicitante vê apenas os próprios registros;
+6. entre como equipe, consulte por solicitante, recurso e situação e altere de
+   **Aberta** para **Em atendimento** e depois para **Concluída**;
+7. tente enviar uma solicitação sem os campos obrigatórios ou alterar uma
+   situação de forma não permitida para demonstrar o tratamento de erro.
 
 ## Persistência
 
@@ -114,7 +117,9 @@ docs/
 
 ## Limitações conhecidas
 
-- Não há autenticação ou perfis de usuário reais.
+- Não há recuperação de senha por e-mail.
+- O cadastro no perfil de equipe é aberto para facilitar a apresentação acadêmica;
+  em produção, essa permissão deveria ser aprovada por um administrador.
 - Não há integração com e-mail, agenda ou sistemas institucionais.
 - Não é possível reabrir uma solicitação concluída.
 - O sistema foi pensado para execução local.
