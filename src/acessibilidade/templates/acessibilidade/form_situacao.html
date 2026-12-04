@@ -3,28 +3,44 @@
 {% block title %}Alterar situação | Acessibilidade e Apoio Acadêmico{% endblock %}
 
 {% block content %}
-  <h1>Alterar situação da solicitação #{{ solicitacao.pk }}</h1>
-  <div class="painel">
-    <p>
-      <strong>Solicitante:</strong> {{ solicitacao.solicitante }}<br>
-      <strong>Recurso:</strong> {{ solicitacao.recurso.nome }}<br>
-      <strong>Situação atual:</strong> {{ solicitacao.get_situacao_display }}
-    </p>
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Atualizar solicitação #{{ solicitacao.pk }}</h1>
+      <p>Confirme a próxima etapa do atendimento.</p>
+    </div>
+  </div>
+  <div class="painel formulario-painel">
+    <div class="resumo-solicitacao">
+      <div class="resumo-item">
+        <span>Solicitante</span>
+        <strong>{{ solicitacao.solicitante }}</strong>
+      </div>
+      <div class="resumo-item">
+        <span>Recurso</span>
+        <strong>{{ solicitacao.recurso.nome }}</strong>
+      </div>
+      <div class="resumo-item">
+        <span>Situação atual</span>
+        <strong>{{ solicitacao.get_situacao_display }}</strong>
+      </div>
+    </div>
 
     {% if form.fields.situacao.choices %}
       <form method="post">
         {% csrf_token %}
         {% include 'acessibilidade/partials/campos.html' %}
-        <div class="acoes">
-          <button type="submit">Confirmar alteração</button>
+        <div class="barra-formulario">
           <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
-            Cancelar
+            ← Voltar
           </a>
+          <button type="submit">Confirmar alteração</button>
         </div>
       </form>
     {% else %}
       <p class="mensagem">Esta solicitação já está concluída e não permite novas alterações.</p>
-      <a class="botao" href="{% url 'acessibilidade:listar_solicitacoes' %}">Voltar</a>
+      <div class="barra-formulario">
+        <a class="botao" href="{% url 'acessibilidade:listar_solicitacoes' %}">Voltar às solicitações</a>
+      </div>
     {% endif %}
   </div>
 {% endblock %}

@@ -3,18 +3,27 @@
 {% block title %}Nova solicitação | Acessibilidade e Apoio Acadêmico{% endblock %}
 
 {% block content %}
-  <h1>Cadastrar solicitação</h1>
-  <div class="painel">
-    <p class="ajuda">A solicitação será criada com a situação inicial "Aberta".</p>
-    <form method="post">
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Nova solicitação</h1>
+      <p>Conte sua necessidade para que a equipe consiga organizar o atendimento.</p>
+    </div>
+  </div>
+  <div class="form-layout">
+    <form class="painel formulario-painel" method="post">
       {% csrf_token %}
+      <div class="ajuda">A solicitação será criada automaticamente com a situação <strong>Aberta</strong>.</div>
       {% include 'acessibilidade/partials/campos.html' %}
-      <div class="acoes">
-        <button type="submit">Salvar solicitação</button>
+      <div class="barra-formulario">
         <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
-          Cancelar
+          ← Voltar
         </a>
+        <button type="submit">Enviar solicitação</button>
       </div>
     </form>
+    <aside class="informacoes-formulario">
+      <h2>Como preencher</h2>
+      <p>Informe um contato atualizado e descreva a situação de forma objetiva. Esses dados ajudam a equipe a escolher o melhor apoio.</p>
+    </aside>
   </div>
 {% endblock %}

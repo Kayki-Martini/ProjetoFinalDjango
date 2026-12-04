@@ -3,9 +3,10 @@
 {% endif %}
 
 {% for campo in form %}
-  <div class="campo">
-    {{ campo.label_tag }}
+  <div class="campo{% if campo.field.widget.input_type == 'checkbox' %} campo-checkbox{% endif %}">
+    {% if campo.field.widget.input_type != 'checkbox' %}{{ campo.label_tag }}{% endif %}
     {{ campo }}
+    {% if campo.field.widget.input_type == 'checkbox' %}{{ campo.label_tag }}{% endif %}
     {% if campo.help_text %}<div class="ajuda">{{ campo.help_text }}</div>{% endif %}
     {% for erro in campo.errors %}
       <div class="erro" role="alert">{{ erro }}</div>

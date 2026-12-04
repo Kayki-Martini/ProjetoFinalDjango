@@ -3,17 +3,26 @@
 {% block title %}Cadastrar recurso | Acessibilidade e Apoio Acadêmico{% endblock %}
 
 {% block content %}
-  <h1>Cadastrar recurso ou serviço</h1>
-  <div class="painel">
-    <form method="post">
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Cadastrar recurso</h1>
+      <p>Adicione um serviço, tecnologia ou material que poderá ser solicitado.</p>
+    </div>
+  </div>
+  <div class="form-layout">
+    <form class="painel formulario-painel" method="post">
       {% csrf_token %}
       {% include 'acessibilidade/partials/campos.html' %}
-      <div class="acoes">
-        <button type="submit">Salvar recurso</button>
+      <div class="barra-formulario">
         <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_recursos' %}">
-          Cancelar
+          ← Voltar
         </a>
+        <button type="submit">Salvar recurso</button>
       </div>
     </form>
+    <aside class="informacoes-formulario">
+      <h2>Antes de salvar</h2>
+      <p>Use um nome claro e inclua uma descrição objetiva. Marque o recurso como disponível apenas quando ele puder ser solicitado.</p>
+    </aside>
   </div>
 {% endblock %}

@@ -3,37 +3,54 @@
 {% block title %}Recursos | Acessibilidade e Apoio Acadêmico{% endblock %}
 
 {% block content %}
-  <h1>Recursos e serviços</h1>
-  <div class="acoes">
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Recursos e serviços</h1>
+      <p>Conheça as opções de tecnologia, materiais e apoio acadêmico cadastrados.</p>
+    </div>
     <a class="botao" href="{% url 'acessibilidade:cadastrar_recurso' %}">
-      Cadastrar recurso
+      + Cadastrar recurso
     </a>
   </div>
 
   {% if recursos %}
-    <div class="tabela-responsiva">
-      <table>
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>Categoria</th>
-            <th>Descrição</th>
-            <th>Disponibilidade</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for recurso in recursos %}
+    <div class="tabela-painel">
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
             <tr>
-              <td>{{ recurso.nome }}</td>
-              <td>{{ recurso.get_categoria_display }}</td>
-              <td>{{ recurso.descricao|default:"Sem descrição" }}</td>
-              <td>{% if recurso.ativo %}Disponível{% else %}Indisponível{% endif %}</td>
+              <th>Recurso</th>
+              <th>Categoria</th>
+              <th>Descrição</th>
+              <th>Disponibilidade</th>
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {% for recurso in recursos %}
+              <tr>
+                <td data-label="Recurso"><span class="principal-linha">{{ recurso.nome }}</span></td>
+                <td data-label="Categoria">{{ recurso.get_categoria_display }}</td>
+                <td data-label="Descrição">{{ recurso.descricao|default:"Sem descrição" }}</td>
+                <td data-label="Disponibilidade">
+                  {% if recurso.ativo %}
+                    <span class="status status-disponivel">Disponível</span>
+                  {% else %}
+                    <span class="status status-indisponivel">Indisponível</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   {% else %}
-    <p class="vazio">Nenhum recurso cadastrado.</p>
+    <div class="vazio">
+      <div>
+        <span class="vazio-icone" aria-hidden="true">◇</span>
+        <strong>Nenhum recurso cadastrado</strong>
+        <p>Cadastre o primeiro recurso ou serviço disponível.</p>
+      </div>
+    </div>
   {% endif %}
 {% endblock %}

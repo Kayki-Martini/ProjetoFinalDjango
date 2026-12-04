@@ -4,29 +4,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
   <title>{% block title %}Acessibilidade e Apoio Acadêmico{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'acessibilidade/estilos.css' %}">
 </head>
 <body>
   <header class="cabecalho">
-    <a class="marca" href="{% url 'acessibilidade:inicio' %}">Acessibilidade e Apoio Acadêmico</a>
-    <nav aria-label="Navegação principal">
-      <a href="{% url 'acessibilidade:listar_recursos' %}">Recursos</a>
-      <a href="{% url 'acessibilidade:listar_solicitacoes' %}">Solicitações</a>
-    </nav>
+    <div class="cabecalho-conteudo">
+      <a class="marca" href="{% url 'acessibilidade:inicio' %}">
+        <span class="marca-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18M5.5 6.5l13 11M18.5 6.5l-13 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Acessibilidade e Apoio Acadêmico</span>
+      </a>
+      <button class="menu-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-botao>
+        ☰
+      </button>
+      <nav aria-label="Navegação principal" data-menu>
+        <a class="nav-link{% if request.resolver_match.url_name == 'inicio' %} ativo{% endif %}"
+           href="{% url 'acessibilidade:inicio' %}">Início</a>
+        <a class="nav-link{% if 'recurso' in request.resolver_match.url_name %} ativo{% endif %}"
+           href="{% url 'acessibilidade:listar_recursos' %}">Recursos</a>
+        <a class="nav-link{% if 'solicit' in request.resolver_match.url_name %} ativo{% endif %}"
+           href="{% url 'acessibilidade:listar_solicitacoes' %}">Solicitações</a>
+        <a class="nav-link nav-link-destaque"
+           href="{% url 'acessibilidade:cadastrar_solicitacao' %}">+ Nova solicitação</a>
+      </nav>
+    </div>
   </header>
   <main id="conteudo">
     {% if messages %}
       <ul class="mensagens" role="status">
         {% for message in messages %}
-          <li class="mensagem">{{ message }}</li>
+          <li class="mensagem">
+            <span>{{ message }}</span>
+            <button type="button" aria-label="Fechar mensagem" data-fechar-mensagem>×</button>
+          </li>
         {% endfor %}
       </ul>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
   <footer>
-    Apoio acadêmico e recursos de acessibilidade em um só lugar.
+    <div class="rodape-conteudo">
+      <span><strong class="rodape-marca">Acessibilidade e Apoio Acadêmico</strong> · Grupo 10</span>
+      <span>Mais autonomia, organização e inclusão.</span>
+    </div>
   </footer>
+  <script src="{% static 'acessibilidade/interface.js' %}" defer></script>
 </body>
 </html>

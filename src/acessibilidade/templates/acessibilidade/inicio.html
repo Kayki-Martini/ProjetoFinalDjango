@@ -3,34 +3,67 @@
 {% block title %}Início | Acessibilidade e Apoio Acadêmico{% endblock %}
 
 {% block content %}
-  <h1>Solicitações de acessibilidade e apoio acadêmico</h1>
-  <p>
-    Registre recursos disponíveis e acompanhe cada solicitação desde a abertura
-    até a conclusão.
-  </p>
+  <section class="hero">
+    <div class="hero-conteudo">
+      <span class="etiqueta">Conecta Campus · Grupo 10</span>
+      <h1>Apoio acessível, acompanhamento simples.</h1>
+      <p>
+        Encontre recursos e acompanhe cada solicitação de forma clara, do primeiro
+        contato até a conclusão do atendimento.
+      </p>
+      <div class="acoes">
+        <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
+          + Fazer uma solicitação
+        </a>
+        <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
+          Acompanhar solicitações
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbita">
+        <div class="orbita-centro">✦</div>
+        <span class="orbita-ponto"></span>
+        <span class="orbita-ponto"></span>
+      </div>
+    </div>
+  </section>
 
   <section class="cards" aria-label="Resumo">
-    <div class="card"><strong>{{ total_recursos }}</strong>recursos ativos</div>
-    <div class="card"><strong>{{ total_solicitacoes }}</strong>solicitações registradas</div>
-    <div class="card"><strong>{{ total_abertas }}</strong>solicitações abertas</div>
+    <article class="card card-verde">
+      <div class="card-icone" aria-hidden="true">◈</div>
+      <div><strong data-contador="{{ total_recursos }}">{{ total_recursos }}</strong><span>recursos disponíveis</span></div>
+    </article>
+    <article class="card">
+      <div class="card-icone" aria-hidden="true">▤</div>
+      <div><strong data-contador="{{ total_solicitacoes }}">{{ total_solicitacoes }}</strong><span>solicitações registradas</span></div>
+    </article>
+    <article class="card card-amarelo">
+      <div class="card-icone" aria-hidden="true">◷</div>
+      <div><strong data-contador="{{ total_abertas }}">{{ total_abertas }}</strong><span>aguardando atendimento</span></div>
+    </article>
   </section>
 
-  <section class="painel">
-    <h2>Comece por aqui</h2>
-    <div class="acoes">
-      <a class="botao" href="{% url 'acessibilidade:cadastrar_solicitacao' %}">
-        Nova solicitação
-      </a>
-      <a class="botao botao-secundario" href="{% url 'acessibilidade:cadastrar_recurso' %}">
-        Cadastrar recurso
-      </a>
-      <a class="botao botao-secundario" href="{% url 'acessibilidade:listar_solicitacoes' %}">
-        Consultar solicitações
-      </a>
-    </div>
-    <p class="ajuda">
-      Fluxo de atendimento: <strong>Aberta</strong> → <strong>Em atendimento</strong>
-      → <strong>Concluída</strong>.
-    </p>
-  </section>
+  <div class="secao-grid">
+    <section class="painel painel-destaque">
+      <h2>Como funciona?</h2>
+      <p class="subtitulo">O atendimento avança com etapas simples e transparentes.</p>
+      <div class="fluxo" aria-label="Fluxo de atendimento">
+        <span class="fluxo-etapa">1. Aberta</span>
+        <span class="fluxo-seta" aria-hidden="true">→</span>
+        <span class="fluxo-etapa">2. Em atendimento</span>
+        <span class="fluxo-seta" aria-hidden="true">→</span>
+        <span class="fluxo-etapa">3. Concluída</span>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>O que você pode fazer</h2>
+      <ul class="dica-lista">
+        <li><span class="check">✓</span><span>Consultar recursos e serviços disponíveis.</span></li>
+        <li><span class="check">✓</span><span>Registrar uma necessidade de apoio acadêmico.</span></li>
+        <li><span class="check">✓</span><span>Acompanhar todas as solicitações em um só lugar.</span></li>
+      </ul>
+    </section>
+  </div>
 {% endblock %}
